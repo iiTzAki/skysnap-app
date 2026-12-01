@@ -1,0 +1,14 @@
+@font-face {
+  font-family: 'Inter';
+  src: url(../assets/fonts/Inter-Variable.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins-Bold';
+  src: url(../assets/fonts/Poppins-Bold.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins-Medium';
+  src: url(../assets/fonts/Poppins-Medium.woff2) format('woff2');
+}
