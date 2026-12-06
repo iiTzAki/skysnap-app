@@ -33,10 +33,6 @@ export default {
         test: /\.svg$/,
         type: 'asset/source',
       },
-      {
-        test: /\.(png|jpg|jpeg|gif)$/i,
-        type: 'asset/resource',
-      },
     ],
   },
 }
