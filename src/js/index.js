@@ -1,5 +1,5 @@
 import '../css/styles.css'
-import { buildWeatherDashboard } from './DOMbuilder.js'
+import { buildWeatherDashboard, showErrorPopover } from './DOMbuilder.js'
 import { fetchWeatherAPI, processWeatherData } from './weatherApi.js'
 
 // Helper Functions
@@ -14,21 +14,36 @@ async function loadWeather() {
   if (currentLocation === null) return
 
   const unitMetric = document.querySelector('.unit-toggle')
-  const fetchWeather = await fetchWeatherAPI(
-    currentLocation,
-    unitMetric.dataset.unit,
-  )
-  const processData = processWeatherData(fetchWeather)
-  // Toggle Body Color & Build DashBoard
-  toggleBodyTheme(processData.currentConditions.icon)
-  buildWeatherDashboard(processData)
-  console.log(processData)
+  try {
+    const fetchWeather = await fetchWeatherAPI(
+      currentLocation,
+      unitMetric.dataset.unit,
+    )
+    const processData = processWeatherData(fetchWeather)
+    // Toggle Body Color & Build DashBoard
+    toggleBodyTheme(processData.currentConditions.icon)
+    buildWeatherDashboard(processData)
+  } catch (error) {
+    if (error.status === 400 || error.status === 404) {
+      showErrorPopover(
+        'Invalid Location',
+        "Couldn't find that location. Check the spelling and try again.",
+      )
+    } else {
+      showErrorPopover(
+        'Fetch Error',
+        'Error fetching weather data. Please try again.',
+      )
+    }
+  }
 }
 
 function init() {
   // Grab Elements
   const locationForm = document.getElementById('location-form')
   const unitToggleBtn = document.querySelector('.unit-toggle')
+  const errorPopover = document.getElementById('error-popover')
+  const closePopoverBtn = document.querySelector('.close-popover-btn')
 
   // Location Form Listener
   locationForm.addEventListener('submit', async function (e) {
@@ -43,6 +58,11 @@ function init() {
     unitToggleBtn.dataset.unit =
       unitToggleBtn.dataset.unit === 'uk' ? 'us' : 'uk'
     loadWeather()
+  })
+
+  // Popover Listener
+  closePopoverBtn.addEventListener('click', () => {
+    errorPopover.hidePopover()
   })
 }
 

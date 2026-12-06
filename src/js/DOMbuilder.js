@@ -1,12 +1,28 @@
 import { format } from 'date-fns'
 
 // Helper Function
+const loadIcons = async (iconName, iconType) => {
+  const { default: svg } = await import(
+    /* webpackChunkName: "icons", webpackMode: "lazy-once" */
+    `../assets/icons/${iconType}/${iconName}.svg`
+  )
+  return svg
+}
 const dayProgress = (sunriseSec, sunsetSec, nowSec) => {
   const progress = Math.max(
     0,
     Math.min(100, ((nowSec - sunriseSec) / (sunsetSec - sunriseSec)) * 100),
   )
   return progress
+}
+export function showErrorPopover(errorHeading, errParaText) {
+  const errorPopover = document.getElementById('error-popover')
+  const errorHeadingText = document.querySelector('.error-heading')
+  const errorParaText = document.querySelector('.error-message')
+
+  errorHeadingText.textContent = `Error: ${errorHeading}`
+  errorParaText.textContent = errParaText
+  errorPopover.showPopover()
 }
 
 export function buildWeatherDashboard(data) {
@@ -401,13 +417,4 @@ function buildFooter(dashboard) {
   attribution.appendChild(APIlink)
   footer.appendChild(attribution)
   dashboard.appendChild(footer)
-}
-
-// Helper function to load svg icons
-const loadIcons = async (iconName, iconType) => {
-  const { default: svg } = await import(
-    /* webpackChunkName: "icons", webpackMode: "lazy-once" */
-    `../assets/icons/${iconType}/${iconName}.svg`
-  )
-  return svg
 }
