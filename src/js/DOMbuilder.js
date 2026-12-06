@@ -8,6 +8,10 @@ const loadIcons = async (iconName, iconType) => {
   )
   return svg
 }
+export const updateLoader = (progressWidth) => {
+  const loaderFill = document.querySelector('.loading-progress-fill')
+  loaderFill.style.width = `${progressWidth}%`
+}
 const dayProgress = (sunriseSec, sunsetSec, nowSec) => {
   const progress = Math.max(
     0,

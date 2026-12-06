@@ -637,3 +637,48 @@ input[name='user-location'] {
   cursor: pointer;
   margin-bottom: 7px;
 }
+
+/* Loading Component Progress Bar */
+
+#loading-progress-bar-dialog::backdrop {
+  backdrop-filter: blur(10px);
+}
+
+#loading-progress-bar-dialog {
+  outline: none;
+  border: none;
+  background: transparent;
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  > h1 {
+    margin-bottom: 12px;
+    font-size: 2.95rem;
+    text-align: center;
+    font-family: var(--font-family-heading-medium);
+    color: var(--primary-text-clr);
+    letter-spacing: 1.3px;
+  }
+}
+
+#loading-progress-bar-dialog > .loading-progress-bar {
+  width: 50vw;
+  height: 25px;
+  max-width: 1200px;
+  background: #fff;
+  border-radius: 999px;
+  position: relative;
+  box-shadow:
+    inset 5px 5px 10px rgba(0, 0, 0, 0.2),
+    inset -5px -5px 10px rgba(255, 255, 255, 0.2);
+}
+
+.loading-progress-bar > .loading-progress-fill {
+  border-radius: inherit;
+  height: 100%;
+  width: 0%;
+  background: #b6ccfe;
+  position: absolute;
+  transition: all 200ms ease;
+}
