@@ -55,12 +55,7 @@ body::-webkit-scrollbar {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background-image: linear-gradient(
-    180deg,
-    #868e99 0%,
-    #9ea4ad 52%,
-    #b5b7bd 100%
-  );
+  background-image: linear-gradient(160deg, #5d696b 0%, #99a5a6 100%);
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
@@ -236,7 +231,7 @@ input[name='user-location'] {
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 20px;
+  gap: 10px;
   padding: 20px;
   grid-area: hero;
 }
@@ -245,9 +240,12 @@ input[name='user-location'] {
   display: flex;
   align-items: center;
   gap: 2px;
-  > h1 {
+  > .city-name {
     font-weight: 400;
     color: #fafaf9;
+    font-size: clamp(10px, 1vw, 1.9rem);
+    margin-bottom: 2px;
+    letter-spacing: 0.8px;
   }
 }
 
@@ -285,7 +283,7 @@ input[name='user-location'] {
 .hero-weather {
   color: #fffffffc;
   > .weather-condition {
-    font-size: clamp(2.5rem, 3.5vw, 4rem);
+    font-size: clamp(2.5rem, 3vw, 3.5rem);
     font-family: var(--font-family-heading-medium);
   }
   .weather-temp {
@@ -369,7 +367,7 @@ input[name='user-location'] {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px;
+  padding: clamp(12px, 1vw, 1.6rem);
   background: var(--widget-bg);
   border: 2px solid var(--widget-border);
   border-radius: 15px;
@@ -429,6 +427,7 @@ input[name='user-location'] {
     font-weight: 600;
     font-family: var(--font-family-heading-medium);
     color: var(--secondary-text-clr);
+    text-align: center;
   }
   > .day-temp-value {
     display: flex;
@@ -476,8 +475,7 @@ input[name='user-location'] {
       font-weight: 600;
       color: var(--secondary-text-clr);
     }
-    > .sunrise-icon,
-    > .sunset-icon {
+    > .section-icon {
       flex-shrink: 1;
       min-width: 20px;
       width: 80px;
@@ -487,7 +485,7 @@ input[name='user-location'] {
 
 .sun-schedule-section > .sun-schedule-progress-bar {
   --icon-size: 3rem;
-  --progress: 75%;
+  --progress: 0%;
 
   height: 18px;
   width: 100%;
@@ -535,6 +533,7 @@ input[name='user-location'] {
   color: #5c5144;
   transition: all 300ms ease;
   > a {
+    margin-left: 5px;
     text-decoration: none;
     color: #3b332a;
     font-weight: 600;
@@ -545,4 +544,33 @@ input[name='user-location'] {
   color: #1e1914;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Popover Styles */
+#error-popover {
+  margin: 200px auto;
+  border: 1px solid #dc2f02;
+  padding: 40px;
+  border-radius: 20px;
+  background: #171b22;
+  .error-heading {
+    color: var(--primary-text-clr);
+    font-family: var(--font-family-heading);
+  }
+  .error-message {
+    color: var(--primary-text-clr);
+  }
+}
+
+#error-popover > .popover-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#error-popover .close-popover-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  margin-bottom: 7px;
 }
