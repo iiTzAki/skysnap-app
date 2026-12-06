@@ -65,6 +65,68 @@ body {
   flex-direction: column;
 }
 
+/* Body Toggles For Different Weathers */
+
+body.clear-day {
+  background-image: linear-gradient(160deg, #2c5e8a 0%, #6ba3c9 100%);
+}
+
+body.clear-night {
+  background-image: linear-gradient(160deg, #0b1120 0%, #1e293b 100%);
+  .attribution {
+    color: var(--secondary-text-clr);
+    > a {
+      color: var(--primary-text-clr);
+    }
+  }
+}
+
+body.partly-cloudy-day {
+  background-image: linear-gradient(160deg, #476c8a 0%, #8aa7bd 100%);
+}
+
+body.partly-cloudy-night {
+  background-image: linear-gradient(160deg, #131c2e 0%, #2d3d54 100%);
+  .attribution {
+    color: var(--secondary-text-clr);
+    > a {
+      color: var(--primary-text-clr);
+    }
+  }
+}
+
+body.cloudy {
+  background-image: linear-gradient(160deg, #485663 0%, #7c8b99 100%);
+  .attribution {
+    color: var(--secondary-text-clr);
+    > a {
+      color: var(--primary-text-clr);
+    }
+  }
+}
+
+body.fog {
+  background-image: linear-gradient(160deg, #5d696b 0%, #99a5a6 100%);
+}
+
+body.rain {
+  background-image: linear-gradient(160deg, #1f2d38 0%, #43596b 100%);
+  .attribution {
+    color: var(--secondary-text-clr);
+    > a {
+      color: var(--primary-text-clr);
+    }
+  }
+}
+
+body.snow {
+  background-image: linear-gradient(160deg, #566d80 0%, #9eb3c4 100%);
+}
+
+body.wind {
+  background-image: linear-gradient(160deg, #2e4854 0%, #688994 100%);
+}
+
 /* SkySnap Header Section */
 
 .main-header {
