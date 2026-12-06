@@ -9,6 +9,25 @@ const toggleBodyTheme = (weatherType) => {
   body.className = ''
   body.classList.toggle(weatherType)
 }
+const validateSearchBar = () => {
+  const locationInput = document.querySelector('input[name="user-location"]')
+  const trimmed = locationInput.value.trim()
+  locationInput.value = trimmed
+
+  if (!locationInput.validity.valid) {
+    if (locationInput.validity.patternMismatch) {
+      showErrorPopover(
+        'Invalid Format',
+        'Use the format "City, Country" (e.g., Viborg, Denmark).',
+      )
+      return false
+    } else if (locationInput.validity.valueMissing) {
+      showErrorPopover('Location Required', 'Please fill up the field.')
+      return false
+    }
+  }
+  return true
+}
 
 async function loadWeather() {
   if (currentLocation === null) return
@@ -48,7 +67,11 @@ function init() {
   // Location Form Listener
   locationForm.addEventListener('submit', async function (e) {
     e.preventDefault()
+
     const locationInput = document.querySelector('input[name="user-location"]')
+    const result = validateSearchBar()
+    if (!result) return
+
     currentLocation = locationInput.value
     loadWeather()
   })

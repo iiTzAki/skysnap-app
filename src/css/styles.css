@@ -628,6 +628,7 @@ input[name='user-location'] {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
 }
 
 #error-popover .close-popover-btn {

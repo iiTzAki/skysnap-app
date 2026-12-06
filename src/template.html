@@ -8,7 +8,7 @@
   <body>
     <div popover id="error-popover">
       <div class="popover-hero">
-        <h1 class="error-heading">Error: 404</h1>
+        <h1 class="error-heading"></h1>
         <button class="close-popover-btn">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -42,13 +42,14 @@
           </div>
           <h2>SkySnap</h2>
         </div>
-        <form id="location-form" action="#">
+        <form id="location-form" action="#" novalidate>
           <div class="search-bar">
             <input
               id="weather-search"
               name="user-location"
               type="text"
               placeholder="Location"
+              pattern="[A-Za-zÀ-ÖØ-öø-ÿ.'\- ]+,\s*[A-Za-zÀ-ÖØ-öø-ÿ.'\- ]+"
               required
             />
             <button class="search-submit">
