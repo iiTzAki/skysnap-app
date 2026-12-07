@@ -1,26 +1,17 @@
 import '../css/styles.css'
+import { buildWeatherDashboard } from './DOMbuilder.js'
+import { fetchWeatherAPI, processWeatherData } from './weatherApi.js'
 import {
-  buildWeatherDashboard,
+  toggleBodyTheme,
+  delay,
   showErrorPopover,
   updateLoader,
-} from './DOMbuilder.js'
-import { fetchWeatherAPI, processWeatherData } from './weatherApi.js'
+} from './uiEffects.js'
 
 // Helper Functions
 let currentLocation = null
 const loader = document.getElementById('loading-progress-bar-dialog')
-const toggleBodyTheme = (weatherType) => {
-  const body = document.querySelector('body')
-  body.className = ''
-  body.classList.toggle(weatherType)
-}
-const delay = (ms = 250) => {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms)
-  })
-}
-const validateSearchBar = () => {
-  const locationInput = document.querySelector('input[name="user-location"]')
+const validateSearchBar = (locationInput) => {
   const trimmed = locationInput.value.trim()
   locationInput.value = trimmed
 
@@ -51,13 +42,13 @@ async function loadWeather() {
     )
     const processData = processWeatherData(fetchWeather)
 
-    toggleBodyTheme(processData.currentConditions.icon)
+    toggleBodyTheme(processData.days[0].icon)
 
     // Updates loader progress
     updateLoader(100)
     await delay(200)
 
-    buildWeatherDashboard(processData)
+    buildWeatherDashboard(processData, unitMetric.dataset.unit)
   } catch (error) {
     if (error.status === 400 || error.status === 404) {
       showErrorPopover(
@@ -67,7 +58,7 @@ async function loadWeather() {
     } else {
       showErrorPopover(
         'Fetch Error',
-        'Error fetching weather data. Please try again.',
+        `Error fetching weather data. Please try again. ${error.status}`,
       )
     }
   } finally {
@@ -87,7 +78,7 @@ function init() {
     e.preventDefault()
 
     const locationInput = document.querySelector('input[name="user-location"]')
-    const result = validateSearchBar()
+    const result = validateSearchBar(locationInput)
     if (!result) return
 
     loader.showModal()

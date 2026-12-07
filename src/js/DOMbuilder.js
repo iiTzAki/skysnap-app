@@ -8,10 +8,6 @@ const loadIcons = async (iconName, iconType) => {
   )
   return svg
 }
-export const updateLoader = (progressWidth) => {
-  const loaderFill = document.querySelector('.loading-progress-fill')
-  loaderFill.style.width = `${progressWidth}%`
-}
 const dayProgress = (sunriseSec, sunsetSec, nowSec) => {
   const progress = Math.max(
     0,
@@ -19,28 +15,20 @@ const dayProgress = (sunriseSec, sunsetSec, nowSec) => {
   )
   return progress
 }
-export function showErrorPopover(errorHeading, errParaText) {
-  const errorPopover = document.getElementById('error-popover')
-  const errorHeadingText = document.querySelector('.error-heading')
-  const errorParaText = document.querySelector('.error-message')
-
-  errorHeadingText.textContent = `Error: ${errorHeading}`
-  errorParaText.textContent = errParaText
-  errorPopover.showPopover()
-}
 
 // Weather Dashboard DOM creation
 
-export function buildWeatherDashboard(data) {
+export function buildWeatherDashboard(data, unit) {
   const weatherDashBoard = document.querySelector('.weather-dashboard')
   document.body.appendChild(weatherDashBoard)
 
   weatherDashBoard.innerHTML = ''
-  const currentConditions = data.currentConditions
+  const currentConditions = data.days[0]
 
   buildHeroSection(
     weatherDashBoard,
-    data.resolvedAddress,
+    unit,
+    data.address,
     currentConditions.conditions,
     currentConditions.icon,
     currentConditions.temp,
@@ -79,6 +67,7 @@ export function buildWeatherDashboard(data) {
 
 async function buildHeroSection(
   dashboard,
+  unit,
   locationName,
   weatherDesc,
   weatherIconName,
@@ -98,6 +87,9 @@ async function buildHeroSection(
   const cityName = document.createElement('p')
   cityName.className = 'city-name'
   cityName.textContent = locationName
+    .split(', ')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(', ')
 
   const currentDate = document.createElement('p')
   currentDate.textContent = format(new Date(), 'cccc, LLLL d')
@@ -122,7 +114,8 @@ async function buildHeroSection(
   weatherTemp.className = 'weather-temp'
 
   weatherIcon.innerHTML = await loadIcons(weatherIconName, 'animated')
-  weatherTemp.textContent = weatherTemperature
+  weatherTemp.textContent =
+    unit === 'uk' ? `${weatherTemperature}°C` : `${weatherTemperature}°F`
 
   weatherTempContainer.append(weatherIcon, weatherTemp)
   heroWeather.append(weatherCondition, weatherTempContainer)
@@ -146,11 +139,11 @@ function buildMetricsSection(
     },
     {
       widgetName: 'Windspeed',
-      widgetVal: windspeedVal,
+      widgetVal: `${windspeedVal} km/h`,
     },
     {
       widgetName: 'Humidity',
-      widgetVal: humidityVal,
+      widgetVal: `${humidityVal}%`,
     },
     {
       widgetName: 'Precip Chance',

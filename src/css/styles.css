@@ -55,7 +55,7 @@ body::-webkit-scrollbar {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background-image: linear-gradient(160deg, #476c8a 0%, #8aa7bd 100%);
+  background-image: linear-gradient(160deg, #2e4854 0%, #688994 100%);
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
@@ -203,13 +203,15 @@ body.wind {
     outline 0.5s;
 }
 
+.search-bar:hover,
 .search-bar:focus-within {
   width: var(--expanded-width);
   outline: 1px solid #1e1b29;
   box-shadow: 0 0 10px #d6d9e2;
 }
 
-.search-bar:focus-within #weather-search {
+.search-bar:focus-within #weather-search,
+.search-bar:hover #weather-search {
   opacity: 1;
 }
 
@@ -293,7 +295,7 @@ input[name='user-location'] {
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 10px;
+  gap: 30px;
   padding: 20px;
   grid-area: hero;
 }
@@ -308,6 +310,10 @@ input[name='user-location'] {
     font-size: clamp(10px, 1vw, 1.9rem);
     margin-bottom: 2px;
     letter-spacing: 0.8px;
+  }
+  > svg {
+    width: clamp(10px, 1.2vw, 30px);
+    margin-bottom: 2px;
   }
 }
 
@@ -345,11 +351,11 @@ input[name='user-location'] {
 .hero-weather {
   color: #fffffffc;
   > .weather-condition {
-    font-size: clamp(2.5rem, 3vw, 3.5rem);
+    font-size: clamp(2.4rem, 2.6cqi, 3.5rem);
     font-family: var(--font-family-heading-medium);
   }
   .weather-temp {
-    font-size: clamp(4rem, 5vw, 8rem);
+    font-size: clamp(2rem, 4vw, 6rem);
     font-weight: 400;
   }
 }
@@ -387,7 +393,7 @@ input[name='user-location'] {
 .metrics-widget-container > .metric-widget {
   display: flex;
   flex-direction: column;
-  padding: clamp(20px, calc(1.6vw + 10px), 1.99rem);
+  padding: clamp(20px, calc(1.6vw + 10px), 1.95rem);
   gap: 3px;
   align-items: center;
   justify-content: center;
@@ -415,7 +421,6 @@ input[name='user-location'] {
   border-radius: 40px;
   border: 2px solid var(--widget-container-border);
   padding: 20px;
-  height: fit-content;
 }
 
 .weather-conditions-section > .weather-conditions-container {
@@ -480,8 +485,8 @@ input[name='user-location'] {
   color: var(--primary-text-clr);
   border: 2px solid var(--widget-border);
   > .weather-icon {
-    min-width: 15px;
-    width: 39px;
+    width: clamp(20px, 2vw, 60px);
+    filter: drop-shadow(0 2px 8px #3f3e3e);
   }
   > .week-day,
   .day-temp-value {
