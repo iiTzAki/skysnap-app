@@ -410,6 +410,7 @@ input[name='user-location'] {
   > .widget-value {
     font-size: clamp(20px, 1.6vw, 2rem);
     color: currentColor;
+    text-align: center;
   }
 }
 

@@ -58,7 +58,7 @@ async function loadWeather() {
     } else {
       showErrorPopover(
         'Fetch Error',
-        `Error fetching weather data. Please try again. ${error.status}`,
+        `Error fetching weather data. Please try again.`,
       )
     }
   } finally {
