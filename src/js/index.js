@@ -81,8 +81,6 @@ function init() {
   // Grab Elements
   const locationForm = document.getElementById('location-form')
   const unitToggleBtn = document.querySelector('.unit-toggle')
-  const errorPopover = document.getElementById('error-popover')
-  const closePopoverBtn = document.querySelector('.close-popover-btn')
 
   // Location Form Listener
   locationForm.addEventListener('submit', async function (e) {
@@ -102,11 +100,6 @@ function init() {
     unitToggleBtn.dataset.unit =
       unitToggleBtn.dataset.unit === 'uk' ? 'us' : 'uk'
     loadWeather()
-  })
-
-  // Popover Listener
-  closePopoverBtn.addEventListener('click', () => {
-    errorPopover.hidePopover()
   })
 }
 

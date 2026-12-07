@@ -29,6 +29,8 @@ export function showErrorPopover(errorHeading, errParaText) {
   errorPopover.showPopover()
 }
 
+// Weather Dashboard DOM creation
+
 export function buildWeatherDashboard(data) {
   const weatherDashBoard = document.querySelector('.weather-dashboard')
   document.body.appendChild(weatherDashBoard)

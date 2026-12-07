@@ -55,7 +55,7 @@ body::-webkit-scrollbar {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background-image: linear-gradient(160deg, #5d696b 0%, #99a5a6 100%);
+  background-image: linear-gradient(160deg, #476c8a 0%, #8aa7bd 100%);
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
@@ -611,24 +611,31 @@ input[name='user-location'] {
 /* Popover Styles */
 #error-popover {
   margin: 200px auto;
-  border: 1px solid #dc2f02;
-  padding: 40px;
+  border: none;
+  padding: 34px;
   border-radius: 20px;
   background: #171b22;
+  color: var(--primary-text-clr);
+  box-shadow: 0 0 20px #171b22;
   .error-heading {
-    color: var(--primary-text-clr);
+    color: currentColor;
     font-family: var(--font-family-heading);
   }
   .error-message {
-    color: var(--primary-text-clr);
+    color: #dc2f02;
+  }
+  .exit-message {
+    font-size: 17px;
+    text-align: center;
+    color: currentColor;
   }
 }
 
 #error-popover > .popover-hero {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  gap: 20px;
+  margin-bottom: 2rem;
 }
 
 #error-popover .close-popover-btn {
